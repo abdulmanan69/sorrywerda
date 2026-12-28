@@ -1,15 +1,20 @@
-# abdulmanan69
+# sorrywerda
 
 A tiny 3D world for them.
 
-## Setup for GitHub Pages
+Live at https://abdulmanan69.github.io/sorrywerda/
 
-1. Push this repository to GitHub
-2. In GitHub repository settings, enable GitHub Pages:
-   - **Source**: Deploy from a branch
-   - **Branch**: `main`
-   - **Folder**: `/docs`
-3. Your site will be live at `https://[username].github.io/[repo-name]/sorry`
+## GitHub Pages
+
+The site is served from the `docs/` folder on `main`. `docs/` is generated from `mirror/`:
+
+```bash
+node tools/build-pages.mjs [basePath]
+# Default base path /sorrywerda (the repo name)
+```
+
+The build prefixes the app's absolute asset paths (`/_next/static/`, `/w/`, `/music/`) with the
+base path, so rerun it after changing anything in `mirror/`, or if the repo is renamed.
 
 ## Local Development
 
@@ -20,4 +25,6 @@ node serve.mjs [port]
 
 ## Files
 
-- `docs/` - GitHub Pages content
+- `mirror/` - source page and assets
+- `docs/` - generated GitHub Pages site
+- `tools/build-pages.mjs` - builds `docs/` from `mirror/`
