@@ -2,8 +2,8 @@
 // Usage: node tools/build-pages.mjs [basePath]   (default /sorrywerda)
 //
 // GitHub Pages serves a project site under /<repo>/, but the app requests its files
-// at absolute paths (/_next/static/..., /w/..., /music/...). This copies mirror/ into
-// docs/ with those paths prefixed by the base path.
+// at absolute paths (/_next/static/..., /w/..., /music/..., /photos/...). This copies
+// mirror/ into docs/ with those paths prefixed by the base path.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -33,32 +33,46 @@ fs.writeFileSync(
 fs.writeFileSync(path.join(out, '.nojekyll'), '');
 
 // JS chunks: prefix the chunk loader base path and the asset URLs.
-// The /w/ assets are renamed .txt -> .bin: GitHub Pages gzips .txt, and the model loader
-// rejects a download whose decoded size is below its Content-Length (the gzipped size).
 const jsRewrites = [
   ['"/_next/"', `"${base}/_next/"`],
   ['}/_next/${', `}${base}/_next/\${`],
-  [/"\/w\/([^"]+)\.txt"/g, `"${base}/w/$1.bin"`],
+  ['"/w/', `"${base}/w/`],
   ['"/music/', `"${base}/music/`],
   ['"/photos/', `"${base}/photos/`],
 ];
 
-function copyDir(from, to, rewrite, rename = (name) => name) {
+// GitHub Pages gzips the 3D model files, so Content-Length is the compressed size. The model
+// loader treats fewer decoded bytes than that as a cut-off download, so ignore the length
+// when the response is encoded.
+const patches = {
+  '0lu20q7ft9hmq.js': [
+    [
+      'let s=Number(r.headers.get("content-length"))||0;',
+      'let s=r.headers.get("content-encoding")?0:Number(r.headers.get("content-length"))||0;',
+    ],
+  ],
+};
+
+function copyDir(from, to, rewrite) {
   fs.mkdirSync(to, { recursive: true });
   for (const entry of fs.readdirSync(from, { withFileTypes: true })) {
     const a = path.join(from, entry.name);
-    const b = path.join(to, rename(entry.name));
-    if (entry.isDirectory()) copyDir(a, b, rewrite, rename);
+    const b = path.join(to, entry.name);
+    if (entry.isDirectory()) copyDir(a, b, rewrite);
     else if (rewrite && entry.name.endsWith('.js')) {
       let code = fs.readFileSync(a, 'utf8');
       for (const [find, repl] of jsRewrites) code = code.replaceAll(find, repl);
+      for (const [find, repl] of patches[entry.name] || []) {
+        if (code.split(find).length !== 2) throw new Error(`Patch not found exactly once in ${entry.name}: ${find}`);
+        code = code.replace(find, repl);
+      }
       fs.writeFileSync(b, code);
     } else fs.copyFileSync(a, b);
   }
 }
 
 copyDir(path.join(src, 'static'), path.join(out, '_next', 'static'), true);
-copyDir(path.join(src, 'w'), path.join(out, 'w'), false, (name) => name.replace(/\.txt$/, '.bin'));
+copyDir(path.join(src, 'w'), path.join(out, 'w'), false);
 copyDir(path.join(src, 'music'), path.join(out, 'music'), false);
 copyDir(path.join(src, 'photos'), path.join(out, 'photos'), false);
 
