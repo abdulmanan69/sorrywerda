@@ -1,6 +1,6 @@
-# A Tiny 3D World
+# Giftee
 
-A mirrored page served via GitHub Pages.
+A tiny 3D world for them.
 
 ## Setup for GitHub Pages
 
@@ -20,6 +20,4 @@ node serve.mjs [port]
 
 ## Files
 
-- `docs/` - GitHub Pages content (served from /docs folder)
-- `mirror/` - Original mirror content
-- `serve.mjs` - Local development server
+- `docs/` - GitHub Pages content

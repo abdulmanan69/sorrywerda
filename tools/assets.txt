@@ -1,0 +1,22 @@
+/music/first-snow.mp3
+/w/a-2132c847ce2b.txt
+/w/a-296a7b6a4841.txt
+/w/a-590bc4656f3c.txt
+/w/a-6a5eab5abc71.txt
+/w/a-7502d2c6397e.txt
+/w/a-9bb784952432.txt
+/w/a-9db839c87b2c.txt
+/w/a-9e80924fecdf.txt
+/w/a-a2cab7ca7252.txt
+/w/a-aa8a35713064.txt
+/w/a-e76ee56746e6.txt
+/w/a-fa2297097945.txt
+/w/cat_pet-a33d028988.txt
+/w/couple_boy-d7f71a5132.txt
+/w/couple_boy_classic-813ec1e29d.txt
+/w/couple_girl-89047344cb.txt
+/w/couple_girl_classic-e156856f53.txt
+/w/island-a51c6a8edb.txt
+/w/island_cute-1abcc549e0.txt
+/w/road_trip-a6ff777e84.txt
+TOTAL 21

@@ -1,0 +1,38 @@
+ in next.config to opt the whole app in
+  - [disable] Remove \`prefetch={true}\` from the <Link> to use the default prefetch
+  - [ignore] Set \`export const instant = false\` to opt the route out of instant-navigation validation
+
+Learn more: https://nextjs.org/docs/messages/instant-link-prefetch-partial	[1r4tpu9kyu516.js]
+ was not found on the server. 
+Read more: https://nextjs.org/docs/messages/failed-to-find-server-action`);let N=s.headers.get(	[1r4tpu9kyu516.js]
+.json	[1r4tpu9kyu516.js]
+).join("\n")}
+
+Ways to fix this:
+  - [render] Render the dropped segment
+  - [ignore] Set \`export const instant = false\` to opt the dropped segment out of instant-navigation validation
+
+Learn more: https://nextjs.org/docs/messages/instant-unrendered-segment	[1r4tpu9kyu516.js]
+${t.assetPrefix}/_next/${(0,i.encodeURIPath)(e)}${u}	[2z9k2xw-7rn3r.js]
+can not be attached to a page's component and must be exported from the page. See more info here: https://nextjs.org/docs/messages/gssp-component-member	[1r4tpu9kyu516.js]
+can not have getInitialProps/getServerSideProps, https://nextjs.org/docs/messages/404-get-initial-props	[1r4tpu9kyu516.js]
+http://www.w3.org/1998/Math/MathML	[3r-okv0vpv6lc.js]
+http://www.w3.org/1999/xhtml	[3wj49uvlmemwi.js]
+http://www.w3.org/1999/xlink	[3r-okv0vpv6lc.js]
+http://www.w3.org/2000/svg	[3r-okv0vpv6lc.js]
+http://www.w3.org/XML/1998/namespace	[3r-okv0vpv6lc.js]
+https://a	[0cz1d0mv5g_q7.js]
+https://react.dev/errors/	[3r-okv0vpv6lc.js,3wj49uvlmemwi.js]
+Method unavailable on `ReadonlyURLSearchParams`. Read more: https://nextjs.org/docs/app/api-reference/functions/use-search-params#updating-searchparams	[1k2w3nq2-wg_-.js]
+Pages with `fallback` enabled in `getStaticPaths` can not be exported. See more info here: https://nextjs.org/docs/messages/ssg-fallback-true-export	[1r4tpu9kyu516.js]
+pages with `getServerSideProps` can not be exported. See more info here: https://nextjs.org/docs/messages/gssp-export	[1r4tpu9kyu516.js]
+R3F: ${n} is not part of the THREE namespace! Did you forget to extend? See: https://docs.pmnd.rs/react-three-fiber/api/objects#using-3rd-party-objects-declaratively	[3wj49uvlmemwi.js]
+static/chunks/0lu20q7ft9hmq.js	[2z9k2xw-7rn3r.js]
+static/chunks/20rc_q5f2v8ap.js	[2z9k2xw-7rn3r.js]
+static/chunks/2i1nlrb-glq97.js	[2z9k2xw-7rn3r.js]
+static/chunks/3vllykih14ssl.js	[2z9k2xw-7rn3r.js]
+static/chunks/3wj49uvlmemwi.js	[2z9k2xw-7rn3r.js]
+You are using a non-standard "NODE_ENV" value in your environment. This creates inconsistencies in the project and is strongly advised against. Read more: https://nextjs.org/docs/messages/non-standard-node-env	[1r4tpu9kyu516.js]
+You can not have a '_next' folder inside of your public folder. This conflicts with the internal '/_next' route. https://nextjs.org/docs/messages/public-next-folder-conflict	[1r4tpu9kyu516.js]
+
+TOTAL: 25
