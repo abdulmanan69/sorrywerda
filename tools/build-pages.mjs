@@ -33,19 +33,21 @@ fs.writeFileSync(
 fs.writeFileSync(path.join(out, '.nojekyll'), '');
 
 // JS chunks: prefix the chunk loader base path and the asset URLs.
+// The /w/ assets are renamed .txt -> .bin: GitHub Pages gzips .txt, and the model loader
+// rejects a download whose decoded size is below its Content-Length (the gzipped size).
 const jsRewrites = [
   ['"/_next/"', `"${base}/_next/"`],
   ['}/_next/${', `}${base}/_next/\${`],
-  ['"/w/', `"${base}/w/`],
+  [/"\/w\/([^"]+)\.txt"/g, `"${base}/w/$1.bin"`],
   ['"/music/', `"${base}/music/`],
 ];
 
-function copyDir(from, to, rewrite) {
+function copyDir(from, to, rewrite, rename = (name) => name) {
   fs.mkdirSync(to, { recursive: true });
   for (const entry of fs.readdirSync(from, { withFileTypes: true })) {
     const a = path.join(from, entry.name);
-    const b = path.join(to, entry.name);
-    if (entry.isDirectory()) copyDir(a, b, rewrite);
+    const b = path.join(to, rename(entry.name));
+    if (entry.isDirectory()) copyDir(a, b, rewrite, rename);
     else if (rewrite && entry.name.endsWith('.js')) {
       let code = fs.readFileSync(a, 'utf8');
       for (const [find, repl] of jsRewrites) code = code.replaceAll(find, repl);
@@ -55,7 +57,7 @@ function copyDir(from, to, rewrite) {
 }
 
 copyDir(path.join(src, 'static'), path.join(out, '_next', 'static'), true);
-copyDir(path.join(src, 'w'), path.join(out, 'w'), false);
+copyDir(path.join(src, 'w'), path.join(out, 'w'), false, (name) => name.replace(/\.txt$/, '.bin'));
 copyDir(path.join(src, 'music'), path.join(out, 'music'), false);
 
 console.log(`Built ${path.relative(root, out)}/ for base path ${base}/`);
