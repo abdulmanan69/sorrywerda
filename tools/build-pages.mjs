@@ -40,6 +40,7 @@ const jsRewrites = [
   ['}/_next/${', `}${base}/_next/\${`],
   [/"\/w\/([^"]+)\.txt"/g, `"${base}/w/$1.bin"`],
   ['"/music/', `"${base}/music/`],
+  ['"/photos/', `"${base}/photos/`],
 ];
 
 function copyDir(from, to, rewrite, rename = (name) => name) {
@@ -59,5 +60,6 @@ function copyDir(from, to, rewrite, rename = (name) => name) {
 copyDir(path.join(src, 'static'), path.join(out, '_next', 'static'), true);
 copyDir(path.join(src, 'w'), path.join(out, 'w'), false, (name) => name.replace(/\.txt$/, '.bin'));
 copyDir(path.join(src, 'music'), path.join(out, 'music'), false);
+copyDir(path.join(src, 'photos'), path.join(out, 'photos'), false);
 
 console.log(`Built ${path.relative(root, out)}/ for base path ${base}/`);
